@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ihea2vps5yo8"]
+
+[ext_resource type="Script" uid="uid://dbwdet0qcsj8c" path="res://scenes/1.gd" id="1_me8dt"]
+[ext_resource type="Texture2D" uid="uid://dcag2hh74wwhk" path="res://icon.svg" id="1_w7uf8"]
+
+[node name="basenode" type="Node2D" unique_id=498346054]
+script = ExtResource("1_me8dt")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1469425235]
+offset_right = 1156.0
+offset_bottom = 653.0
+texture = ExtResource("1_w7uf8")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1356488619]
+offset_left = 711.0
+offset_top = -29.0
+offset_right = 1204.808
+offset_bottom = 277.11813
+rotation = 0.3828134
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/normal_font_size = 108
+text = "Hovering Santa"
+
+[node name="Button" type="Button" parent="." unique_id=1259685057]
+offset_left = 301.0
+offset_top = 262.0
+offset_right = 548.0
+offset_bottom = 334.0
+theme_override_font_sizes/font_size = 40
+text = "Play :3"
+
+[node name="Button2" type="Button" parent="." unique_id=343843903]
+offset_left = 301.0
+offset_top = 349.0
+offset_right = 548.0
+offset_bottom = 421.0
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+
+[node name="Button3" type="Button" parent="." unique_id=326911531]
+offset_left = 304.0
+offset_top = 434.0
+offset_right = 551.0
+offset_bottom = 506.0
+theme_override_font_sizes/font_size = 40
+text = "Quit?"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
