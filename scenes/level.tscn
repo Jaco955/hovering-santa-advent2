@@ -2,19 +2,18 @@
 
 [ext_resource type="AudioStream" uid="uid://dflfqv7kayg7u" path="res://rubber duck_.wav" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://chics2abbi2gk" path="res://scenes/level.gd" id="1_mx8sn"]
-[ext_resource type="Texture2D" uid="uid://dcag2hh74wwhk" path="res://icon.svg" id="2_ppgk2"]
+[ext_resource type="Texture2D" uid="uid://rbyewscfudtk" path="res://1794677917645.png" id="2_2r41h"]
 [ext_resource type="PackedScene" uid="uid://coal65y5ljp84" path="res://scenes/player.tscn" id="3_2r41h"]
+[ext_resource type="Texture2D" uid="uid://cjxh2vwqk75jk" path="res://ice.png" id="3_ppgk2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_klq6b"]
-texture = ExtResource("2_ppgk2")
-texture_region_size = Vector2i(64, 64)
+texture = ExtResource("3_ppgk2")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_16kos"]
-tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_klq6b")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_16kos"]
@@ -27,11 +26,18 @@ script = ExtResource("1_mx8sn")
 repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=1669975688]
+offset_left = -270.0
+offset_right = 1792.0
+offset_bottom = 1088.0
+texture = ExtResource("2_2r41h")
+
 [node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1044139291]
+scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_16kos")
 
-[node name="Player" parent="." unique_id=359580895 instance=ExtResource("3_2r41h")]
+[node name="player" parent="." unique_id=359580895 instance=ExtResource("3_2r41h")]
 position = Vector2(0, 320)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=931801115]
@@ -48,3 +54,51 @@ shape = SubResource("RectangleShape2D_16kos")
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=948466971]
 position = Vector2(0, 608)
 shape = SubResource("RectangleShape2D_16kos")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=282271866]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=535860165]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1790055544]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Press space to jump!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UI" unique_id=712097183]
+offset_left = 3.0
+offset_top = 71.0
+offset_right = 43.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 28
+
+[node name="QuitButton" type="Button" parent="UI" unique_id=765030002]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = 80.0
+offset_right = 33.5
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "Quit"
+
+[connection signal="pressed" from="UI/QuitButton" to="." method="_on_quit_button_pressed"]
