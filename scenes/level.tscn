@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://34hjnlkg85am"]
 
+[ext_resource type="AudioStream" uid="uid://dflfqv7kayg7u" path="res://rubber duck_.wav" id="1_2q6dc"]
+
 [node name="level" type="Node2D" unique_id=2122263972]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=931801115]
+stream = ExtResource("1_2q6dc")
+autoplay = true
+bus = &"Music"
