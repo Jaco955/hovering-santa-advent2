@@ -1,10 +1,50 @@
-[gd_scene format=3 uid="uid://34hjnlkg85am"]
+[gd_scene format=4 uid="uid://34hjnlkg85am"]
 
 [ext_resource type="AudioStream" uid="uid://dflfqv7kayg7u" path="res://rubber duck_.wav" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://chics2abbi2gk" path="res://scenes/level.gd" id="1_mx8sn"]
+[ext_resource type="Texture2D" uid="uid://dcag2hh74wwhk" path="res://icon.svg" id="2_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://coal65y5ljp84" path="res://scenes/player.tscn" id="3_2r41h"]
 
-[node name="level" type="Node2D" unique_id=2122263972]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_klq6b"]
+texture = ExtResource("2_ppgk2")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_16kos"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_klq6b")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16kos"]
+size = Vector2(3000, 64)
+
+[node name="Main" type="Node" unique_id=928713730]
+script = ExtResource("1_mx8sn")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1562550463]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1044139291]
+tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_16kos")
+
+[node name="Player" parent="." unique_id=359580895 instance=ExtResource("3_2r41h")]
+position = Vector2(0, 320)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=931801115]
 stream = ExtResource("1_2q6dc")
 autoplay = true
 bus = &"Music"
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1513073721]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=119008898]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_16kos")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=948466971]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_16kos")
